@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta para Kiara</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Arial", sans-serif;
+      background: #0a0f24;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    /* Estrellas */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Botón de abrir carta */
+    .open-btn {
+      padding: 14px 28px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #a28bff, #ff7ecb);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .open-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Carta */
+    .container {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 700px;
+      width: 95%; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+      text-align: center;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2.4rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    .firma {
+      margin-top: 40px;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" loop>
+    <source src="https://github.com/sebasti30011/-regalo-para-kiara-/blob/main/ssvid.net--For-the-First-Time.mp3?raw=1" type="audio/mpeg" />
+  </audio>
+
+  <!-- Pantalla inicial tipo "regalo" -->
+  <div id="startScreen" style="display:flex; flex-direction:column; align-items:center; background:rgba(255,255,255,0.15); padding:40px; border-radius:25px; box-shadow:0 0 20px rgba(255,255,255,0.3); text-align:center;">
+      <h1 style="font-size:2.4rem; margin-bottom:20px;">Tengo algo para ti</h1>
+      <button class="open-btn" id="openLetter">Abrir carta</button>
+  </div>
+
+  <!-- Carta (oculta al inicio) -->
+  <div class="container" id="letterBox">
+    <h1>Para Kiara</h1>
+    <p>Kiara,
+
+Tal vez esto llegue de sorpresa, pero ya no podía seguir guardando lo que siento. Ha pasado tanto tiempo desde que no hablamos… y aun así, sigues apareciendo en mis pensamientos.
+
+Te extraño.
+
+Extraño todo de nuestra amistad.
+
+Extraño cómo todos los días hablábamos de cualquier cosa: cómo nos sentíamos, qué tal nos fue en el día, o simplemente tonterías que solo nosotros entendíamos. A veces me sorprendo buscando notificaciones tuyas, como si aún estuviéramos en esa época en la que hablábamos sin pensar, sin medir el tiempo, sin miedo a quedarnos sin palabras.
+
+Extraño nuestras conversaciones largas, esas en las que nos contábamos lo que llevábamos dentro, sin filtros. Extraño cómo siempre lograbas hacerme sentir acompañado, incluso en los días difíciles. Había algo especial en cómo me escuchabas… como si de verdad importara lo que yo decía.
+
+Y extraño cómo nos divertíamos jugando. Era tan fácil reír contigo. Tan fácil sentirme bien.
+
+No sé cómo llegamos a este silencio. No sé si fue la vida, el cansancio o simplemente nos alejamos sin darnos cuenta. Pero hay algo que sí sé: tu amistad fue importante para mí. Lo sigue siendo.
+
+No estoy escribiendo esto para obligarte a nada, ni para que te sientas presionada. Solo quería que supieras que dejaste una huella en mi vida, una que no se borra aunque pase el tiempo.
+
+Gracias por haber sido esa persona con la que compartí días enteros de charla, risas y confianza. Gracias por hacer que mi vida fuera más ligera cuando lo necesitaba.
+
+Si algún día quieres volver a hablar, aquí estoy.
+Y si no… igual me quedo con lo más bonito de todo: lo que vivimos.
+    </p>
+    <div class="firma">— Sebastian</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("openLetter");
+    const letter = document.getElementById("letterBox");
+    const startScreen = document.getElementById("startScreen");
+    const audio = document.getElementById("music");
+
+    btn.addEventListener("click", () => {
+      startScreen.style.display = "none";
+      letter.style.display = "block";
+      audio.play();
+    });
+
+    // Generar estrellas estética
+    function createStars() {
+      for (let i = 0; i < 150; i++) {
+        let star = document.createElement("div");
+        star.classList.add("star");
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(star);
+      }
+    }
+    createStars();
+  </script>
+</body>
+</html>
